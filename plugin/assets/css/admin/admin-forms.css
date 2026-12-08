@@ -1,0 +1,480 @@
+/**
+ * Lumo Bulk Editor. Admin forms: rows, inputs, alerts, switches, segmented controls, pills.
+ * Ported verbatim from the Lumo design standard (tokens and components unchanged).
+ */
+
+/* ========================================
+   FORM COMPONENTS
+   ======================================== */
+.lbe-form-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.lbe-form-row {
+	margin-bottom: 0;
+}
+
+.lbe-form-row:last-child {
+	margin-bottom: 0;
+}
+
+.lbe-form-row.lbe-rm-field-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px 16px;
+}
+
+.lbe-rm-field-th {
+	flex: 0 0 200px;
+	max-width: 32%;
+	min-width: 140px;
+}
+
+.lbe-rm-field-td {
+	flex: 1;
+	min-width: 0;
+}
+
+.lbe-rm-field-desc {
+	margin: 4px 0 0;
+	font-size: var(--lbe-text-sm);
+	line-height: 1.5;
+	color: var(--lbe-neutral-500);
+	font-weight: 400;
+}
+
+.lbe-rm-switch-row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.lbe-rm-switch-row .lbe-rm-field-th {
+	flex: 1 1 auto;
+	max-width: none;
+	min-width: 0;
+}
+
+.lbe-rm-switch-row .lbe-rm-field-td {
+	flex: 0 0 auto;
+	justify-content: flex-end;
+}
+
+.lbe-switch-solo {
+	gap: 0;
+	align-items: center;
+}
+
+.lbe-switch-solo .lbe-switch-slider {
+	margin-top: 0;
+}
+
+.lbe-form-label {
+	display: block;
+	font-family: var(--lbe-font-title);
+	font-weight: 600;
+	margin-bottom: 7px;
+	color: var(--lbe-neutral-800);
+	font-size: var(--lbe-text-md);
+	letter-spacing: -0.01em;
+	line-height: 1.3;
+}
+
+.lbe-rm-field-th .lbe-form-label {
+	margin-bottom: 0;
+}
+
+/* Beat WP admin forms.css (input[type="text"] …) with element + class specificity. */
+.lbe-settings-wrap input.lbe-form-input,
+.lbe-settings-wrap select.lbe-form-select,
+.lbe-settings-wrap textarea.lbe-form-textarea,
+input.lbe-form-input,
+select.lbe-form-select,
+textarea.lbe-form-textarea {
+	width: 100%;
+	max-width: 480px;
+	height: 38px;
+	min-height: 38px;
+	padding: 0 12px;
+	border: 1px solid var(--lbe-neutral-300) !important;
+	border-radius: 8px !important;
+	font-size: var(--lbe-text);
+	line-height: 1.45;
+	font-family: inherit;
+	transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+	background: var(--lbe-neutral-50) !important;
+	color: var(--lbe-neutral-800);
+	box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.02);
+	appearance: none;
+	-webkit-appearance: none;
+	box-sizing: border-box;
+}
+
+.lbe-settings-wrap select.lbe-form-select,
+select.lbe-form-select {
+	padding-right: 32px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	background-color: var(--lbe-neutral-50) !important;
+	cursor: pointer;
+}
+
+.lbe-settings-wrap[dir="rtl"] select.lbe-form-select,
+[dir="rtl"] select.lbe-form-select {
+	padding-right: 11px;
+	padding-left: 32px;
+	background-position: left 12px center;
+}
+
+.lbe-settings-wrap input.lbe-form-input::placeholder,
+.lbe-settings-wrap textarea.lbe-form-textarea::placeholder,
+input.lbe-form-input::placeholder,
+textarea.lbe-form-textarea::placeholder {
+	color: var(--lbe-neutral-400);
+	opacity: 1;
+}
+
+.lbe-settings-wrap input.lbe-form-input:hover,
+.lbe-settings-wrap select.lbe-form-select:hover,
+.lbe-settings-wrap textarea.lbe-form-textarea:hover,
+input.lbe-form-input:hover,
+select.lbe-form-select:hover,
+textarea.lbe-form-textarea:hover {
+	border-color: var(--lbe-neutral-400) !important;
+	background: #fff !important;
+}
+
+.lbe-settings-wrap textarea.lbe-form-textarea,
+textarea.lbe-form-textarea {
+	height: auto;
+	min-height: 84px;
+	padding: 9px 11px;
+	resize: vertical;
+}
+
+.lbe-settings-wrap input.lbe-form-input:focus,
+.lbe-settings-wrap select.lbe-form-select:focus,
+.lbe-settings-wrap textarea.lbe-form-textarea:focus,
+input.lbe-form-input:focus,
+select.lbe-form-select:focus,
+textarea.lbe-form-textarea:focus {
+	outline: none;
+	border-color: var(--lbe-primary-500) !important;
+	background: #fff !important;
+	box-shadow: 0 0 0 2px rgba(10, 53, 240, 0.14);
+}
+
+.lbe-settings-wrap input.lbe-form-input:disabled,
+.lbe-settings-wrap select.lbe-form-select:disabled,
+input.lbe-form-input:disabled,
+select.lbe-form-select:disabled {
+	background: var(--lbe-neutral-100) !important;
+	border-color: var(--lbe-neutral-200) !important;
+	color: var(--lbe-neutral-500);
+	cursor: not-allowed;
+	opacity: 1;
+}
+
+.lbe-form-help {
+	margin: 5px 0 0;
+	font-size: var(--lbe-text-sm);
+	font-weight: 400;
+	color: var(--lbe-neutral-500);
+	max-width: 520px;
+	line-height: 1.5;
+}
+
+.lbe-form-checkbox {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.lbe-form-checkbox input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	cursor: pointer;
+}
+
+/* ========================================
+   ALERTS
+   ======================================== */
+.lbe-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 20px;
+	border-radius: var(--lbe-radius-lg);
+	margin-bottom: 16px;
+	font-size: var(--lbe-text);
+	line-height: 1.5;
+}
+
+.lbe-alert .dashicons {
+	flex-shrink: 0;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	margin-top: 1px;
+}
+
+.lbe-alert-info {
+	background: var(--lbe-info-50);
+	border: 1px solid var(--lbe-info-200);
+	color: var(--lbe-info-700);
+}
+
+.lbe-alert-success {
+	background: var(--lbe-success-50);
+	border: 1px solid rgba(22, 163, 74, 0.3);
+	color: var(--lbe-success-600);
+}
+
+.lbe-alert-warning {
+	background: var(--lbe-warning-50);
+	border: 1px solid rgba(234, 179, 8, 0.3);
+	color: var(--lbe-warning-600);
+}
+
+.lbe-alert-danger {
+	background: var(--lbe-danger-50);
+	border: 1px solid rgba(239, 68, 68, 0.3);
+	color: var(--lbe-danger-600);
+}
+
+/* ========================================
+   TOGGLE SWITCH COMPONENT
+   ======================================== */
+.lbe-switch {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.lbe-switch-input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.lbe-switch-slider {
+	position: relative;
+	width: 40px;
+	height: 22px;
+	background: var(--lbe-neutral-300);
+	border-radius: 999px;
+	transition: background 0.18s ease;
+	flex-shrink: 0;
+	margin-top: 1px;
+}
+
+.lbe-switch-slider::before {
+	content: "";
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	left: 3px;
+	top: 3px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.18s ease;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+.lbe-switch-input:checked + .lbe-switch-slider {
+	background: var(--lbe-primary-600);
+}
+
+.lbe-switch-input:checked + .lbe-switch-slider::before {
+	transform: translateX(18px);
+}
+
+[dir="rtl"] .lbe-switch-slider::before {
+	left: auto;
+	right: 3px;
+}
+
+[dir="rtl"] .lbe-switch-input:checked + .lbe-switch-slider::before {
+	transform: translateX(-18px);
+}
+
+.lbe-switch-input:focus-visible + .lbe-switch-slider {
+	box-shadow: 0 0 0 2px rgba(10, 53, 240, 0.18);
+}
+
+.lbe-switch-input:disabled + .lbe-switch-slider {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.lbe-switch-label {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	font-size: var(--lbe-text);
+	line-height: 1.45;
+}
+
+.lbe-switch-label strong {
+	font-family: var(--lbe-font-title);
+	font-size: var(--lbe-text-md);
+	font-weight: 600;
+	color: var(--lbe-neutral-800);
+	letter-spacing: -0.01em;
+}
+
+.lbe-switch-desc {
+	display: block;
+	font-family: var(--lbe-font-body);
+	font-size: var(--lbe-text-sm);
+	font-weight: 400;
+	color: var(--lbe-neutral-500);
+	line-height: 1.5;
+	margin-top: 2px;
+	max-width: 440px;
+}
+
+/* ========================================
+   SEGMENTED CONTROL
+   ======================================== */
+.lbe-segmented {
+	display: inline-flex;
+	background: var(--lbe-neutral-100);
+	border: 1px solid var(--lbe-neutral-200);
+	border-radius: 8px;
+	padding: 2px;
+	gap: 2px;
+	flex-wrap: wrap;
+}
+
+.lbe-segmented label {
+	position: relative;
+	cursor: pointer;
+}
+
+.lbe-segmented input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.lbe-segmented span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	padding: 5px 10px;
+	border-radius: 6px;
+	font-size: var(--lbe-text-sm);
+	font-weight: 600;
+	color: var(--lbe-neutral-600);
+	transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lbe-segmented label:hover span {
+	color: var(--lbe-neutral-800);
+}
+
+.lbe-segmented input:checked + span {
+	background: #fff;
+	color: var(--lbe-primary-700);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.lbe-segmented input:focus-visible + span {
+	box-shadow: 0 0 0 2px rgba(10, 53, 240, 0.16);
+}
+
+.lbe-segmented-small label span {
+	font-size: 11.5px;
+	padding: 4px 8px;
+}
+
+/* ========================================
+   ROBOTS PILLS
+   ======================================== */
+.lbe-robots-row {
+	display: block;
+}
+
+.lbe-robots-row .lbe-form-label {
+	margin-bottom: 4px;
+}
+
+.lbe-robots-row .lbe-form-help {
+	margin: 0 0 12px;
+	max-width: none;
+}
+
+.lbe-robots-row .lbe-pills {
+	margin: 0;
+}
+
+.lbe-pills {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.lbe-pill {
+	position: relative;
+	cursor: pointer;
+	margin: 0;
+}
+
+.lbe-pill input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	margin: 0;
+}
+
+.lbe-pill span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 32px;
+	padding: 0 14px;
+	border-radius: 999px;
+	border: 1px solid var(--lbe-neutral-300);
+	background: #fff;
+	font-family: var(--lbe-font-title), ui-sans-serif, system-ui, sans-serif;
+	font-size: var(--lbe-text-sm);
+	font-weight: 600;
+	line-height: 1;
+	color: var(--lbe-neutral-700);
+	user-select: none;
+	transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lbe-pill:hover span {
+	border-color: var(--lbe-primary-400);
+	color: var(--lbe-primary-700);
+	background: var(--lbe-primary-50);
+}
+
+.lbe-pill input:checked + span {
+	background: var(--lbe-primary-600);
+	border-color: var(--lbe-primary-600);
+	color: #fff;
+	box-shadow: 0 1px 2px rgba(10, 53, 240, 0.18);
+}
+
+.lbe-pill input:focus-visible + span {
+	box-shadow: 0 0 0 3px rgba(10, 53, 240, 0.16);
+}

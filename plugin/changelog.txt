@@ -1,0 +1,44 @@
+= 1.0.11 =
+* Fix spreadsheet copying after selecting text outside the grid or closing an editor; preserve full cell values when the grid regains focus.
+
+== Changelog ==
+
+
+= 1.0.10 =
+* Use native clipboard events for reliable cell copying without asynchronous clipboard permissions.
+* Preserve complete text, quoted multiline spreadsheet cells and term names containing separators.
+* Reset the active cell when filters, sorting or visible columns change.
+
+= 1.0.9 =
+* Keep spreadsheet editors anchored to their cells while scrolling and resizing, including right-to-left layouts.
+* Show names for newly created terms and terms outside the initial list after saving or reloading.
+* Search the full taxonomy when the initial suggestions are incomplete.
+
+= 1.0.8 =
+* Fixed: Match the installed plugin URL when loading bundled script language data.
+
+= 1.0.7 =
+* Fixed: Persist edits to existing attribute terms and parent variation options.
+
+= 1.0.6 =
+* Updated: Distinctive Lumo plugin name, slug, text domain, translations and related references.
+
+= 1.0.5 =
+* Removed: Unused multi-rule processing and formula preparation code from the free distribution.
+* Improved: CSV imports support all editable columns with a set operation.
+* Fixed: Preserve all operations in a bulk change instead of silently truncating the list.
+* Developer: Include readable JavaScript/CSS sources and reproducible build instructions.
+
+= 1.0.3 =
+* Improved: Show a translated preparation message alongside the initial loading spinner.
+
+= 1.0.2 =
+* Improved: Prominent searchable category selection, visible selected categories and a clear all-categories state.
+* Improved: Progressive disclosure of advanced filters and product scope, with Persian labels.
+* Fixed: Ignore stale product-count and sample responses after changing filters.
+
+= 1.0.1 =
+* Fixed: Preserve trailing integer zeros in prices when currency decimals are zero.
+
+= 1.0.0 =
+* First release: spreadsheet editing, bulk price and stock changes with rounding, preview, background jobs, full undo history, CSV export and CSV price and stock updates.

@@ -1,0 +1,265 @@
+/**
+ * Lumo Bulk Editor. Admin layout: container, nav rail, content area, sections, loading, toast.
+ * Ported verbatim from the Lumo design standard (tokens and components unchanged).
+ */
+
+/* ========================================
+   MAIN CONTAINER & NAVIGATION
+   ======================================== */
+.lbe-admin-container {
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--lbe-neutral-700);
+	background: white;
+	margin: 0 auto;
+	border-radius: var(--lbe-radius-lg);
+	box-shadow: var(--lbe-shadow-sm);
+	display: flex;
+	align-items: stretch;
+	min-height: 550px;
+	width: calc(100% - 20px);
+	max-width: none;
+	box-sizing: border-box;
+	border: 1px solid var(--lbe-neutral-200);
+	/* visible so sticky nav can pin while the page scrolls */
+	overflow: visible;
+}
+
+.lbe-nav-rail {
+	width: 240px;
+	background: var(--lbe-neutral-50);
+	border-right: 1px solid var(--lbe-neutral-200);
+	padding: var(--lbe-space-4) 0;
+	flex-shrink: 0;
+	align-self: flex-start;
+	position: sticky;
+	top: var(--lbe-admin-bar-h);
+	max-height: calc(100vh - var(--lbe-admin-bar-h) - 8px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	z-index: 20;
+	border-radius: var(--lbe-radius-lg) 0 0 var(--lbe-radius-lg);
+}
+
+.lbe-nav-item {
+	display: flex;
+	align-items: center;
+	padding: 10px var(--lbe-space-4);
+	margin: 0 12px 3px;
+	border-radius: var(--lbe-radius-md);
+	text-decoration: none;
+	color: var(--lbe-neutral-600);
+	transition: all var(--lbe-transition-fast);
+	cursor: pointer;
+}
+
+.lbe-nav-item:hover {
+	background: var(--lbe-ink-100);
+	color: var(--lbe-ink-800);
+	text-decoration: none;
+}
+
+.lbe-nav-item.active {
+	background: var(--lbe-primary-500);
+	color: #fff;
+}
+
+.lbe-nav-item.active .lbe-nav-label {
+	font-weight: 700;
+}
+
+.lbe-nav-item .dashicons {
+	width: 22px;
+	height: 22px;
+	font-size: 22px;
+	margin-right: 14px;
+	flex-shrink: 0;
+	opacity: 0.9;
+}
+
+.lbe-nav-item.active .dashicons {
+	opacity: 1;
+}
+
+[dir="rtl"] .lbe-nav-item .dashicons {
+	margin-right: 0;
+	margin-left: 14px;
+}
+
+.lbe-nav-label {
+	font-family: var(--lbe-font-title);
+	font-weight: 600;
+	font-size: var(--lbe-text-lg);
+	letter-spacing: -0.015em;
+	line-height: 1.25;
+}
+
+.lbe-nav-meta {
+	font-family: var(--lbe-font-body);
+	font-size: var(--lbe-text-sm);
+	font-weight: 400;
+	color: var(--lbe-neutral-400);
+	margin-top: 3px;
+	line-height: 1.35;
+}
+
+.lbe-nav-item.active .lbe-nav-meta {
+	color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+   ======================================== */
+.lbe-main-content {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	min-height: auto;
+	height: auto;
+	overflow: visible;
+}
+
+.lbe-tab-content {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	padding: 24px;
+	background: var(--lbe-neutral-50);
+	min-height: 550px;
+}
+
+/* Settings forms: vertical rhythm between major blocks */
+.lbe-settings-form {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.lbe-settings-form > .lbe-section {
+	margin-bottom: 0;
+}
+
+/* ========================================
+   SECTION COMPONENTS
+   ======================================== */
+.lbe-section {
+	background: #fff;
+	border: 1px solid var(--lbe-ink-200);
+	border-radius: 12px;
+	margin-bottom: 0;
+	/* visible so template variable dropdowns are not clipped */
+	overflow: visible;
+	box-shadow:
+		0 1px 2px rgba(15, 23, 42, 0.04),
+		0 12px 28px -18px rgba(15, 23, 42, 0.12);
+}
+
+.lbe-section-header {
+	padding: 16px 20px 16px 24px;
+	border-bottom: 1px solid var(--lbe-ink-200);
+	background: linear-gradient(180deg, #ffffff 0%, var(--lbe-ink-50) 100%);
+}
+
+.lbe-section-header h2 {
+	margin: 0 0 4px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-family: var(--lbe-font-title);
+	font-size: var(--lbe-heading);
+	font-weight: 700;
+	color: var(--lbe-neutral-900);
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+
+.lbe-section-header h2 .dashicons {
+	color: var(--lbe-ink-600);
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+}
+
+.lbe-section-header p {
+	margin: 0;
+	font-family: var(--lbe-font-body);
+	color: var(--lbe-neutral-500);
+	font-size: var(--lbe-text);
+	font-weight: 400;
+	line-height: 1.5;
+}
+
+.lbe-section-content {
+	padding: 0;
+}
+
+/* ========================================
+   LOADING STATE
+   ======================================== */
+.lbe-loading-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 48px 20px;
+	color: var(--lbe-neutral-500);
+	text-align: center;
+}
+
+.lbe-spinner {
+	width: 28px;
+	height: 28px;
+	border: 3px solid var(--lbe-neutral-200);
+	border-top-color: var(--lbe-primary-500);
+	border-radius: 50%;
+	animation: lbe-spin 0.8s linear infinite;
+}
+
+.lbe-spin {
+	animation: lbe-spin 1s linear infinite;
+}
+
+@keyframes lbe-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ========================================
+   TOAST
+   ======================================== */
+.lbe-toast {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	z-index: 99999;
+	background: var(--lbe-neutral-800);
+	color: #fff;
+	padding: 12px 20px;
+	border-radius: var(--lbe-radius-lg);
+	box-shadow: var(--lbe-shadow-lg);
+	font-size: 14px;
+	opacity: 0;
+	pointer-events: none;
+	transform: translateY(10px);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+[dir="rtl"] .lbe-toast {
+	right: auto;
+	left: 24px;
+}
+
+.lbe-toast.show {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.lbe-toast.success {
+	background: var(--lbe-success-600);
+}
+
+.lbe-toast.error {
+	background: var(--lbe-danger-600);
+}

@@ -1,0 +1,279 @@
+/**
+ * Lumo Bulk Editor. Content rows: shared row rhythm, tips, field panels, callouts, responsive.
+ */
+
+/* ========================================
+   SECTION CONTENT — one shared row rhythm
+   ========================================
+   Every setting is a full-width row with the same inset and the same
+   hairline under it. Wrappers (conditional / field-panel) stay transparent
+   so their children inherit that rhythm instead of stacking a second pad.
+*/
+.lbe-section-content > .lbe-form-row,
+.lbe-section-content > .lbe-rm-switch-row,
+.lbe-section-content > .lbe-tip,
+.lbe-section-content > .lbe-table-toolbar,
+.lbe-section-content > .lbe-type-stack,
+.lbe-section-content > .lbe-verify-grid,
+.lbe-section-content > .lbe-empty-state,
+.lbe-section-content > .lbe-var-cheatsheet,
+.lbe-section-content > .lbe-gsc-stats,
+.lbe-section-content > .lbe-stat-cards,
+.lbe-section-content > .lbe-schema-block,
+.lbe-section-content > .lbe-inline-callout,
+.lbe-section-content > .lbe-gsc-wizard,
+.lbe-section-content > p {
+	padding: 16px 22px;
+	margin: 0;
+}
+
+.lbe-section-content > .lbe-form-row,
+.lbe-section-content > .lbe-rm-switch-row {
+	border-bottom: 1px solid var(--lbe-neutral-100);
+}
+
+/* Transparent wrappers — the rows inside them own the padding. */
+.lbe-section-content > .lbe-conditional,
+.lbe-section-content > .lbe-conditional-segment,
+.lbe-section-content > .lbe-field-panel,
+.lbe-section-content > .lbe-template-studio,
+.lbe-section-content > .lbe-redirection-form,
+.lbe-section-content > .lbe-settings-form {
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.lbe-section-content > .lbe-conditional > .lbe-form-row,
+.lbe-section-content > .lbe-conditional > .lbe-rm-switch-row,
+.lbe-section-content > .lbe-conditional-segment > .lbe-form-row,
+.lbe-section-content > .lbe-conditional-segment > .lbe-rm-switch-row,
+.lbe-section-content > .lbe-field-panel > .lbe-form-row,
+.lbe-section-content > .lbe-field-panel > .lbe-rm-switch-row,
+.lbe-section-content > .lbe-field-panel > .lbe-conditional > .lbe-form-row,
+.lbe-section-content > .lbe-field-panel > .lbe-conditional > .lbe-rm-switch-row,
+.lbe-section-content > .lbe-conditional > .lbe-field-panel > .lbe-form-row,
+.lbe-section-content > .lbe-conditional > .lbe-field-panel > .lbe-rm-switch-row,
+.lbe-section-content > .lbe-conditional > .lbe-field-panel > .lbe-conditional > .lbe-form-row,
+.lbe-section-content > .lbe-conditional > .lbe-field-panel > .lbe-conditional > .lbe-rm-switch-row,
+.lbe-section-content > .lbe-redirection-form > .lbe-form-row,
+.lbe-section-content > .lbe-redirection-form > .lbe-rm-switch-row,
+.lbe-section-content > .lbe-settings-form > .lbe-form-row,
+.lbe-section-content > .lbe-settings-form > .lbe-rm-switch-row {
+	padding: 16px 22px;
+	margin: 0;
+	border-bottom: 1px solid var(--lbe-neutral-100);
+}
+
+.lbe-section-content > .lbe-form-row:last-child,
+.lbe-section-content > .lbe-rm-switch-row:last-child,
+.lbe-section-content > .lbe-conditional:last-child > .lbe-form-row:last-child,
+.lbe-section-content > .lbe-conditional:last-child > .lbe-rm-switch-row:last-child,
+.lbe-section-content > .lbe-conditional-segment:last-child > .lbe-form-row:last-child,
+.lbe-section-content > .lbe-field-panel:last-child > .lbe-form-row:last-child,
+.lbe-section-content > .lbe-field-panel:last-child > .lbe-rm-switch-row:last-child,
+.lbe-section-content > .lbe-field-panel:last-child > .lbe-conditional:last-child > .lbe-form-row:last-child,
+.lbe-section-content > .lbe-field-panel:last-child > .lbe-conditional:last-child > .lbe-rm-switch-row:last-child,
+.lbe-section-content > .lbe-redirection-form > .lbe-form-row:last-child,
+.lbe-section-content > .lbe-settings-form > .lbe-form-row:last-child,
+.lbe-section-content > .lbe-settings-form > .lbe-rm-switch-row:last-child,
+.lbe-section-content > .lbe-template-studio:last-child,
+.lbe-section-content > .lbe-tip:last-child,
+.lbe-section-content > .lbe-verify-grid:last-child,
+.lbe-section-content > .lbe-schema-block:last-child,
+.lbe-section-content > .lbe-inline-callout:last-child {
+	border-bottom: none;
+}
+
+/* Redirection / 404 list blocks that sit beside the shared row rhythm. */
+.lbe-section-content > .lbe-redirection-form > .lbe-redirection-sources,
+.lbe-section-content > .lbe-redirection-form > #lbe-add-source,
+.lbe-section-content > .lbe-bulk-bar,
+.lbe-section-content > .lbe-table,
+.lbe-section-content > .lbe-pagination {
+	margin: 0;
+}
+
+.lbe-section-content > .lbe-redirection-form > .lbe-redirection-sources {
+	padding: 16px 22px 8px;
+}
+
+.lbe-section-content > .lbe-redirection-form > #lbe-add-source {
+	margin: 0 22px 8px;
+}
+
+.lbe-section-content > .lbe-bulk-bar {
+	padding: 0 22px 12px;
+}
+
+.lbe-section-content > .lbe-table {
+	width: calc(100% - 44px);
+	margin: 0 22px 16px;
+}
+
+.lbe-section-content > .lbe-pagination {
+	padding: 0 22px 16px;
+}
+
+.lbe-section-content > .lbe-table-toolbar {
+	padding: 16px 22px 10px;
+	border-bottom: none;
+}
+
+.lbe-section-content > .lbe-type-stack {
+	padding: 6px 22px 16px;
+}
+
+.lbe-section-content > .lbe-tip {
+	border-radius: 0;
+	border: none;
+	border-bottom: 1px solid var(--lbe-info-200);
+}
+
+.lbe-section-content > .lbe-tip-warning {
+	border-bottom-color: rgba(234, 179, 8, 0.35);
+}
+
+.lbe-section-content > .lbe-tip-success {
+	border-bottom-color: rgba(22, 163, 74, 0.28);
+}
+
+/* ========================================
+   TIPS & FIELD PANELS
+   ======================================== */
+.lbe-tip {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: var(--lbe-radius-lg);
+	font-size: var(--lbe-text);
+	line-height: 1.55;
+	margin-top: 0;
+}
+
+.lbe-tip .dashicons {
+	flex-shrink: 0;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	margin-top: 1px;
+}
+
+.lbe-tip-info {
+	background: var(--lbe-info-50);
+	border: 1px solid var(--lbe-info-200);
+	color: var(--lbe-info-700);
+}
+
+.lbe-tip-info .dashicons {
+	color: var(--lbe-info-600);
+}
+
+.lbe-tip-success {
+	background: var(--lbe-success-50);
+	border: 1px solid rgba(22, 163, 74, 0.28);
+	color: var(--lbe-success-600);
+}
+
+.lbe-tip-warning {
+	background: var(--lbe-warning-50);
+	border: 1px solid rgba(234, 179, 8, 0.25);
+	color: var(--lbe-warning-600);
+}
+
+.lbe-field-panel {
+	padding: 0;
+	margin: 0;
+	background: var(--lbe-ink-50);
+	border: none;
+	border-radius: 0;
+}
+
+.lbe-field-panel > .lbe-rm-switch-row,
+.lbe-field-panel > .lbe-form-row {
+	padding: 16px 22px;
+	border-bottom: 1px solid var(--lbe-neutral-100);
+}
+
+.lbe-field-panel > .lbe-conditional {
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.lbe-field-panel > .lbe-conditional > .lbe-form-row,
+.lbe-field-panel > .lbe-conditional > .lbe-rm-switch-row {
+	padding: 16px 22px;
+	border-bottom: 1px solid var(--lbe-neutral-100);
+}
+
+.lbe-field-panel > .lbe-conditional > .lbe-robots-row {
+	padding-top: 16px;
+	padding-bottom: 16px;
+}
+
+.lbe-field-panel > .lbe-form-row:last-child,
+.lbe-field-panel > .lbe-rm-switch-row:last-child,
+.lbe-field-panel > .lbe-conditional:last-child > .lbe-form-row:last-child,
+.lbe-field-panel > .lbe-conditional:last-child > .lbe-rm-switch-row:last-child {
+	border-bottom: none;
+}
+
+.lbe-field-panel .lbe-switch {
+	padding: 0;
+}
+
+/* ========================================
+   INLINE CALLOUTS
+   ======================================== */
+.lbe-inline-callout {
+	margin: 0;
+	padding: 14px 16px;
+	border-radius: 0;
+	border: none;
+	border-inline-start: 3px solid var(--lbe-warning-500);
+	background: var(--lbe-warning-50);
+	border-bottom: 1px solid rgba(234, 179, 8, 0.28);
+}
+
+.lbe-inline-callout strong {
+	display: block;
+	margin-bottom: 4px;
+	font-family: var(--lbe-font-title);
+	color: var(--lbe-warning-600);
+}
+
+.lbe-inline-callout p {
+	margin: 0;
+	font-size: var(--lbe-text-sm);
+	line-height: 1.5;
+	color: #78350f;
+}
+
+.lbe-inline-callout a {
+	font-weight: 600;
+	color: var(--lbe-primary-700);
+}
+
+/* ========================================
+   SWITCH ROWS — full-width control bar
+   ======================================== */
+.lbe-rm-switch-row .lbe-form-label {
+	margin-bottom: 4px;
+}
+
+.lbe-rm-switch-row .lbe-rm-field-desc {
+	margin-top: 2px;
+}
+
+/* ========================================
+   TABLE SECTIONS
+   ======================================== */
+.lbe-section .lbe-table-toolbar {
+	margin-top: 0;
+}
+
+.lbe-section .lbe-empty-state {
+	margin: 0;
+}

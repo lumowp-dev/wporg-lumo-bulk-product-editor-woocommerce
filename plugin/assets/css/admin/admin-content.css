@@ -1,0 +1,247 @@
+/**
+ * Lumo Bulk Editor. Content area: tab hero, section headers, stat cards.
+ */
+
+/* ========================================
+   TAB HERO
+   ======================================== */
+.lbe-tab-hero {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 18px 20px;
+	margin: 0;
+	background: linear-gradient(135deg, var(--lbe-ink-100) 0%, #ffffff 52%, var(--lbe-ink-50) 100%);
+	border: 1px solid var(--lbe-ink-200);
+	border-radius: var(--lbe-radius-lg);
+	box-shadow: var(--lbe-shadow-sm);
+}
+
+.lbe-tab-hero-icon {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--lbe-radius-lg);
+	background: linear-gradient(135deg, var(--lbe-primary-500) 0%, var(--lbe-primary-700) 100%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	box-shadow: 0 4px 14px rgba(10, 53, 240, 0.22);
+}
+
+.lbe-tab-hero-icon .dashicons {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	color: #fff;
+}
+
+.lbe-tab-hero-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.lbe-tab-hero-title {
+	margin: 0 0 6px;
+	font-family: var(--lbe-font-title);
+	font-size: var(--lbe-heading-lg);
+	font-weight: 800;
+	color: var(--lbe-neutral-900);
+	letter-spacing: -0.03em;
+	line-height: 1.2;
+}
+
+.lbe-tab-hero-desc {
+	margin: 0;
+	font-family: var(--lbe-font-body);
+	font-size: var(--lbe-text-md);
+	font-weight: 400;
+	color: var(--lbe-neutral-500);
+	line-height: 1.55;
+	max-width: 720px;
+}
+
+/* ========================================
+   SECTION HEADER (reference layout)
+   ======================================== */
+.lbe-section-header {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 20px 16px 24px;
+	border-bottom: 1px solid var(--lbe-ink-200);
+	background: linear-gradient(180deg, #ffffff 0%, var(--lbe-ink-50) 100%);
+}
+
+.lbe-section-header::before {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	width: 4px;
+	background: linear-gradient(180deg, var(--lbe-primary-400), var(--lbe-primary-700));
+}
+
+.lbe-section-header .dashicons {
+	color: var(--lbe-primary-700);
+	font-size: 18px;
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	background: var(--lbe-primary-50);
+	border: 1px solid var(--lbe-primary-200);
+	flex-shrink: 0;
+	margin-top: 0;
+}
+
+.lbe-section-heading {
+	flex: 1;
+	min-width: 0;
+}
+
+.lbe-section-title {
+	margin: 0;
+	font-family: var(--lbe-font-title);
+	font-size: var(--lbe-heading);
+	font-weight: 700;
+	color: var(--lbe-neutral-900);
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+
+.lbe-section-desc {
+	margin: 5px 0 0;
+	font-family: var(--lbe-font-body);
+	font-size: var(--lbe-text);
+	font-weight: 400;
+	color: var(--lbe-neutral-500);
+	line-height: 1.5;
+}
+
+/* Legacy h2 inside sections (fallback) */
+.lbe-section-header h2 {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-family: var(--lbe-font-title);
+	font-size: var(--lbe-heading);
+	font-weight: 700;
+	color: var(--lbe-neutral-900);
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+
+.lbe-section-header h2 .dashicons {
+	color: var(--lbe-ink-600);
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+}
+
+.lbe-section-header h2 + p,
+.lbe-section-header > p {
+	margin: 5px 0 0;
+	font-family: var(--lbe-font-body);
+	font-size: var(--lbe-text);
+	font-weight: 400;
+	color: var(--lbe-neutral-500);
+	line-height: 1.5;
+}
+
+/* ========================================
+   STAT CARDS
+   ======================================== */
+.lbe-stat-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 14px;
+	margin-bottom: 18px;
+}
+
+.lbe-stat-card {
+	background: #fff;
+	border: 1px solid var(--lbe-neutral-200);
+	border-radius: var(--lbe-radius-lg);
+	padding: 14px 16px;
+	box-shadow: var(--lbe-shadow-sm);
+	transition: transform var(--lbe-transition-fast), box-shadow var(--lbe-transition-fast);
+}
+
+.lbe-stat-card:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--lbe-shadow-md);
+}
+
+.lbe-stat-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.lbe-stat-card-title {
+	margin: 0;
+	font-family: var(--lbe-font-title);
+	font-size: var(--lbe-text-xs);
+	font-weight: 700;
+	color: var(--lbe-neutral-500);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.lbe-stat-card-icon {
+	width: 34px;
+	height: 34px;
+	border-radius: var(--lbe-radius-md);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.lbe-stat-card-icon .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.lbe-stat-card-value {
+	margin: 0;
+	font-family: var(--lbe-font-title);
+	font-size: 30px;
+	font-weight: 800;
+	color: var(--lbe-neutral-900);
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.lbe-stat-card-hint {
+	margin: 6px 0 0;
+	font-size: 12px;
+	line-height: 1.35;
+	color: var(--lbe-neutral-500);
+}
+
+.lbe-stat-blue .lbe-stat-card-icon {
+	background: var(--lbe-info-50);
+	color: var(--lbe-info-600);
+}
+
+.lbe-stat-green .lbe-stat-card-icon {
+	background: var(--lbe-success-50);
+	color: var(--lbe-success-500);
+}
+
+.lbe-stat-yellow .lbe-stat-card-icon {
+	background: var(--lbe-warning-50);
+	color: var(--lbe-warning-500);
+}
+
+.lbe-stat-red .lbe-stat-card-icon {
+	background: var(--lbe-danger-50);
+	color: var(--lbe-danger-500);
+}

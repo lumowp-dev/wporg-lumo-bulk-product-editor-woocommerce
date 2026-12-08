@@ -1,0 +1,211 @@
+/**
+ * Lumo Bulk Editor. App shell additions built only from the shared tokens:
+ * badge-only mascot slot, Pro tag, collapsible nav rail, toast action, settings pills.
+ */
+
+.lbe-plugin-mascot--badge {
+	width: 64px;
+}
+
+.lbe-plugin-mascot--badge .lbe-plugin-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.lbe-plugin-mascot--badge .lbe-plugin-icon .dashicons {
+	color: var(--lbe-primary-600);
+	font-size: 30px;
+	width: 30px;
+	height: 30px;
+}
+
+.lbe-pro-tag {
+	display: inline-flex;
+	align-items: center;
+	margin-inline-start: 6px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--lbe-accent-50);
+	color: var(--lbe-accent-600);
+	border: 1px solid var(--lbe-accent);
+	font-family: var(--lbe-font-body);
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	vertical-align: middle;
+	line-height: 1.5;
+}
+
+.lbe-nav-item.active .lbe-pro-tag {
+	background: rgba(255, 255, 255, 0.18);
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.4);
+}
+
+.lbe-sticky-actions,
+.lbe-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+/* Nav rail collapse (spreadsheet needs the width). */
+.lbe-rail-toggle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: calc(100% - 24px);
+	margin: 12px 12px 0;
+	padding: 8px var(--lbe-space-4);
+	border: 1px dashed var(--lbe-neutral-200);
+	border-radius: var(--lbe-radius-md);
+	background: transparent;
+	color: var(--lbe-neutral-500);
+	font-family: var(--lbe-font-body);
+	font-size: var(--lbe-text-sm);
+	cursor: pointer;
+	transition: all var(--lbe-transition-fast);
+}
+
+.lbe-rail-toggle:hover,
+.lbe-rail-toggle:focus-visible {
+	background: var(--lbe-ink-100);
+	color: var(--lbe-ink-800);
+	outline: none;
+}
+
+[dir="rtl"] .lbe-rail-toggle .dashicons {
+	transform: scaleX(-1);
+}
+
+.lbe-rail-collapsed .lbe-nav-rail {
+	width: 72px;
+}
+
+.lbe-rail-collapsed .lbe-nav-item {
+	justify-content: center;
+	padding: 10px 0;
+}
+
+.lbe-rail-collapsed .lbe-nav-item .dashicons {
+	margin: 0 !important;
+}
+
+.lbe-rail-collapsed .lbe-nav-label,
+.lbe-rail-collapsed .lbe-rail-toggle-label {
+	display: none;
+}
+
+.lbe-rail-collapsed .lbe-rail-toggle {
+	justify-content: center;
+	padding: 8px 0;
+}
+
+.lbe-rail-collapsed .lbe-rail-toggle .dashicons {
+	transform: scaleX(-1);
+}
+
+[dir="rtl"].lbe-rail-collapsed .lbe-rail-toggle .dashicons {
+	transform: none;
+}
+
+/* Toast with an Undo action. */
+.lbe-toast {
+	display: inline-flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.lbe-toast.show {
+	pointer-events: auto;
+}
+
+.lbe-toast-action {
+	padding: 4px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: var(--lbe-radius-md);
+	background: transparent;
+	color: #fff;
+	font-family: var(--lbe-font-title);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.lbe-toast-action:hover,
+.lbe-toast-action:focus-visible {
+	background: rgba(255, 255, 255, 0.15);
+	outline: none;
+}
+
+/* Settings sub-tabs and tools. */
+.lbe-settings-tabs {
+	margin-bottom: 0;
+}
+
+.lbe-pill-link .lbe-pro-tag {
+	margin-inline-start: 4px;
+}
+
+.lbe-tools-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.lbe-tool-upload {
+	cursor: pointer;
+}
+
+.lbe-system-report {
+	max-width: none !important;
+	font-family: Consolas, Monaco, monospace !important;
+	font-size: 12.5px !important;
+	direction: ltr;
+	text-align: left;
+}
+
+.lbe-role-row .lbe-pills {
+	margin-top: 6px;
+}
+
+.lbe-app {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	min-width: 0;
+}
+
+.lbe-is-sheet .lbe-tab-content {
+	padding: 16px;
+	gap: 14px;
+}
+
+.lbe-hero-help {
+	flex-shrink: 0;
+	align-self: center;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.lbe-hero-help .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+@media (max-width: 1024px) {
+	.lbe-rail-toggle {
+		display: none;
+	}
+
+	.lbe-rail-collapsed .lbe-nav-rail {
+		width: 100%;
+	}
+
+	.lbe-rail-collapsed .lbe-nav-label {
+		display: block;
+	}
+}

@@ -1,0 +1,211 @@
+/**
+ * Lumo Bulk Editor. Composer library list (search, filters, table).
+ */
+
+/* ---------- Library ---------- */
+
+.lbe-cmp-library {
+	background: #fff;
+	border: 1px solid var(--lbe-neutral-200);
+	border-radius: var(--lbe-radius-xl);
+	box-shadow: var(--lbe-shadow-sm);
+	overflow: hidden;
+}
+
+.lbe-cmp-library__head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 22px 14px;
+}
+
+.lbe-cmp-library__title {
+	margin: 0;
+	font-family: var(--lbe-font-title);
+	font-size: var(--lbe-heading);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--lbe-neutral-900);
+}
+
+.lbe-cmp-search {
+	position: relative;
+	flex: 0 1 280px;
+}
+
+.lbe-cmp-search .dashicons {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: 10px;
+	transform: translateY(-50%);
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	color: var(--lbe-neutral-400);
+	pointer-events: none;
+}
+
+.lbe-cmp-search .lbe-form-input {
+	width: 100%;
+	height: 38px;
+	padding-inline-start: 34px;
+}
+
+.lbe-cmp-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0 22px 14px;
+	border-bottom: 1px solid var(--lbe-neutral-100);
+}
+
+.lbe-cmp-filter {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 12px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--lbe-neutral-600);
+	font-size: 12.5px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.lbe-cmp-filter em {
+	font-style: normal;
+	min-width: 1.5em;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: var(--lbe-neutral-100);
+	color: var(--lbe-neutral-500);
+	font-size: 11px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}
+
+.lbe-cmp-filter:hover {
+	background: var(--lbe-neutral-50);
+	color: var(--lbe-neutral-800);
+}
+
+.lbe-cmp-filter.is-active {
+	background: var(--lbe-primary-50);
+	border-color: var(--lbe-primary-200);
+	color: var(--lbe-primary-700);
+}
+
+.lbe-cmp-filter.is-active em {
+	background: #fff;
+	color: var(--lbe-primary-700);
+}
+
+.lbe-cmp-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 48px 24px;
+	text-align: center;
+}
+
+.lbe-cmp-empty__icon {
+	width: 40px;
+	height: 40px;
+	margin-bottom: 6px;
+	border-radius: 10px;
+	background: var(--lbe-neutral-50);
+	border: 1px solid var(--lbe-neutral-200);
+	color: var(--lbe-neutral-400);
+	font-size: 20px;
+	line-height: 40px;
+	text-align: center;
+}
+
+.lbe-cmp-empty strong {
+	font-family: var(--lbe-font-title);
+	font-size: 15px;
+	color: var(--lbe-neutral-800);
+}
+
+.lbe-cmp-empty p {
+	margin: 0;
+	max-width: 36ch;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--lbe-neutral-500);
+}
+
+.lbe-cmp-bulk {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 12px 22px;
+	border-bottom: 1px solid var(--lbe-neutral-100);
+	background: var(--lbe-neutral-50);
+}
+
+.lbe-cmp-bulk__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.lbe-cmp-table-wrap {
+	overflow-x: auto;
+}
+
+.lbe-cmp-table {
+	border: 0;
+	border-radius: 0;
+	margin: 0;
+}
+
+.lbe-cmp-table th {
+	background: #fff;
+	border-bottom-color: var(--lbe-neutral-100);
+}
+
+.lbe-cmp-path {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 4px;
+}
+
+.lbe-cmp-path:last-child {
+	margin-bottom: 0;
+}
+
+.lbe-cmp-hits {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: var(--lbe-neutral-700);
+}
+
+.lbe-cmp-when {
+	font-size: 12.5px;
+	color: var(--lbe-neutral-500);
+	white-space: nowrap;
+}
+
+.lbe-cmp-wrap .lbe-pagination {
+	padding: 14px 22px 18px;
+	margin: 0;
+	border-top: 1px solid var(--lbe-neutral-100);
+}
+
+/* Settings block keeps normal section rhythm under the tab wrapper. */
+.lbe-cmp-wrap > .lbe-settings-form {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+

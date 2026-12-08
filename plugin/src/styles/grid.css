@@ -1,0 +1,358 @@
+/**
+ * Lumo Bulk Editor: spreadsheet toolbar and virtualized grid.
+ */
+
+.lbe-sheet {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+
+.lbe-sheet-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.lbe-app input.lbe-sheet-search {
+	max-width: 280px;
+}
+
+.lbe-saved-filters {
+	flex: 1;
+}
+
+.lbe-sheet-tools {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-inline-start: auto;
+	flex-wrap: wrap;
+}
+
+.lbe-sheet-count {
+	margin: 0;
+	font-size: var(--lbe-text-sm);
+	color: var(--lbe-neutral-500);
+}
+
+.lbe-grid-box {
+	position: relative;
+	height: max(420px, calc(100vh - 330px));
+	overflow: auto;
+	background: #fff;
+	border: 1px solid var(--lbe-ink-200);
+	border-radius: 12px;
+	outline: none;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -18px rgba(15, 23, 42, 0.12);
+}
+
+.lbe-grid-box:focus-visible {
+	box-shadow: 0 0 0 2px rgba(10, 53, 240, 0.25);
+}
+
+.lbe-grid {
+	position: relative;
+	font-size: var(--lbe-text-sm);
+}
+
+.lbe-grid-head {
+	position: sticky;
+	top: 0;
+	z-index: 4;
+	display: flex;
+	background: var(--lbe-neutral-50);
+	border-bottom: 2px solid var(--lbe-neutral-200);
+}
+
+.lbe-gh {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	height: 100%;
+	background: var(--lbe-neutral-50);
+	border-inline-end: 1px solid var(--lbe-neutral-100);
+}
+
+.lbe-gh-btn {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	width: 100%;
+	height: 100%;
+	padding: 0 10px;
+	border: 0;
+	background: transparent;
+	font-family: var(--lbe-font-title);
+	font-size: var(--lbe-text-xs);
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	color: var(--lbe-neutral-500);
+	text-align: start;
+	white-space: nowrap;
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.lbe-gh-btn:disabled {
+	cursor: default;
+}
+
+.lbe-gh-btn .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+}
+
+.lbe-gh-lock {
+	color: var(--lbe-neutral-300);
+}
+
+.lbe-gh-resize {
+	position: absolute;
+	top: 0;
+	inset-inline-end: -3px;
+	width: 6px;
+	height: 100%;
+	cursor: col-resize;
+	z-index: 2;
+}
+
+.lbe-gh-resize:hover {
+	background: var(--lbe-primary-200);
+}
+
+.lbe-grow {
+	position: absolute;
+	inset-inline-start: 0;
+	display: flex;
+	border-bottom: 1px solid var(--lbe-neutral-100);
+	background: #fff;
+}
+
+.lbe-grow:hover .lbe-gc {
+	background: var(--lbe-ink-50);
+}
+
+.lbe-grow.is-variation .lbe-gc {
+	background: var(--lbe-neutral-50);
+}
+
+.lbe-grow.is-selected .lbe-gc {
+	background: var(--lbe-primary-50);
+}
+
+.lbe-gc {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	height: 100%;
+	padding: 0 10px;
+	background: #fff;
+	border-inline-end: 1px solid var(--lbe-neutral-100);
+	color: var(--lbe-neutral-800);
+	overflow: hidden;
+	cursor: cell;
+	user-select: none;
+}
+
+.lbe-gcheck {
+	justify-content: center;
+	padding: 0;
+}
+
+.lbe-frozen {
+	position: sticky;
+	z-index: 2;
+}
+
+.lbe-grid-head .lbe-frozen {
+	z-index: 5;
+}
+
+.lbe-frozen-last {
+	box-shadow: inset -1px 0 0 var(--lbe-neutral-200), 6px 0 8px -6px rgba(15, 23, 42, 0.12);
+}
+
+[dir="rtl"] .lbe-frozen-last {
+	box-shadow: inset 1px 0 0 var(--lbe-neutral-200), -6px 0 8px -6px rgba(15, 23, 42, 0.12);
+}
+
+.lbe-gc.is-sel {
+	background: var(--lbe-primary-50) !important;
+}
+
+.lbe-gc.is-active {
+	box-shadow: inset 0 0 0 2px var(--lbe-primary-500);
+	z-index: 3;
+}
+
+.lbe-gc.is-dirty {
+	background: var(--lbe-accent-50) !important;
+}
+
+.lbe-gc.is-dirty::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	inset-inline-end: 0;
+	border-style: solid;
+	border-width: 0 8px 8px 0;
+	border-color: transparent var(--lbe-accent) transparent transparent;
+}
+
+[dir="rtl"] .lbe-gc.is-dirty::after {
+	border-width: 0 0 8px 8px;
+	border-color: transparent transparent transparent var(--lbe-accent);
+}
+
+.lbe-gc.is-error {
+	background: var(--lbe-danger-50) !important;
+	box-shadow: inset 0 0 0 1px var(--lbe-danger-500);
+}
+
+.lbe-gc.is-ro {
+	color: var(--lbe-neutral-500);
+	cursor: default;
+}
+
+.lbe-gc.is-na {
+	background-image: repeating-linear-gradient(135deg, transparent 0, transparent 6px, var(--lbe-neutral-100) 6px, var(--lbe-neutral-100) 7px);
+}
+
+.lbe-t-price,
+.lbe-t-number,
+.lbe-t-int {
+	justify-content: flex-end;
+	font-variant-numeric: tabular-nums;
+}
+
+.lbe-cell-text,
+.lbe-name-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.lbe-name-cell {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	font-weight: 600;
+}
+
+.is-variation .lbe-name-cell {
+	padding-inline-start: 22px;
+	font-weight: 400;
+}
+
+.lbe-tree-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--lbe-radius-sm);
+	background: var(--lbe-ink-100);
+	color: var(--lbe-ink-700);
+	cursor: pointer;
+}
+
+[dir="rtl"] .lbe-tree-toggle .dashicons-arrow-right-alt2 {
+	transform: scaleX(-1);
+}
+
+.lbe-count-pill {
+	flex-shrink: 0;
+	padding: 0 7px;
+	border-radius: 999px;
+	background: var(--lbe-ink-100);
+	color: var(--lbe-ink-600);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.lbe-thumb {
+	width: 32px;
+	height: 32px;
+	border-radius: var(--lbe-radius-md);
+	object-fit: cover;
+	background: var(--lbe-neutral-100);
+}
+
+.lbe-thumb--empty {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--lbe-neutral-300);
+	font-size: 18px;
+}
+
+.lbe-type-badge {
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	background: var(--lbe-neutral-100);
+	color: var(--lbe-neutral-600);
+}
+
+.lbe-type-variable {
+	background: var(--lbe-primary-50);
+	color: var(--lbe-primary-700);
+}
+
+.lbe-type-variation {
+	background: var(--lbe-ink-100);
+	color: var(--lbe-ink-600);
+}
+
+.lbe-bool {
+	width: 28px;
+	height: 16px;
+	border-radius: 999px;
+	background: var(--lbe-neutral-300);
+	position: relative;
+}
+
+.lbe-bool::before {
+	content: "";
+	position: absolute;
+	top: 2px;
+	inset-inline-start: 2px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: #fff;
+	transition: inset-inline-start var(--lbe-transition-fast);
+}
+
+.lbe-bool.is-on {
+	background: var(--lbe-primary-600);
+}
+
+.lbe-bool.is-on::before {
+	inset-inline-start: 14px;
+}
+
+.lbe-cell-input {
+	width: 100%;
+	height: 100%;
+	margin: 0 -10px;
+	padding: 0 10px;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: #fff !important;
+	box-shadow: none !important;
+	outline: none;
+	font-size: var(--lbe-text-sm);
+}
