@@ -7,6 +7,8 @@
 
 namespace LumoBulkEditorLite\Columns;
 
+use LumoBulkEditorLite\Engine\EngineException;
+
 defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Sampled read, cached in a transient.
@@ -84,18 +86,28 @@ final class MetaDiscovery {
 	 *
 	 * @param array<int, array<string, string>> $columns Columns.
 	 * @return array<int, array{key: string, label: string, type: string}>
+	 * @throws EngineException When a key is invalid, reserved or duplicated.
 	 */
 	public static function save( array $columns ): array {
-		$out = array();
+		$out  = array();
+		$seen = array();
 		foreach ( $columns as $c ) {
-			$key = isset( $c['key'] ) ? sanitize_text_field( (string) $c['key'] ) : '';
-			if ( '' === $key || in_array( $key, self::blocked(), true ) || ! preg_match( '/^[A-Za-z0-9_\-:.]{1,120}$/', $key ) ) {
-				continue;
+			$key = is_array( $c ) && isset( $c['key'] ) && is_string( $c['key'] ) ? trim( $c['key'] ) : '';
+			if ( '' === $key || ! preg_match( '/^[A-Za-z0-9_\-:.]{1,120}$/', $key ) ) {
+				throw new EngineException( 'invalid_meta_key' );
 			}
-			$type  = in_array( $c['type'] ?? 'text', array( 'text', 'number', 'price', 'bool', 'date' ), true ) ? (string) $c['type'] : 'text';
+			if ( in_array( $key, self::blocked(), true ) || 0 === strpos( $key, '_oembed' ) || 0 === strpos( $key, '_transient' ) ) {
+				throw new EngineException( 'reserved_meta_key' );
+			}
+			if ( isset( $seen[ $key ] ) ) {
+				throw new EngineException( 'duplicate_meta_key' );
+			}
+			$seen[ $key ] = true;
+			$type        = in_array( $c['type'] ?? 'text', array( 'text', 'number', 'price', 'bool', 'date' ), true ) ? (string) $c['type'] : 'text';
+			$label       = isset( $c['label'] ) && is_scalar( $c['label'] ) ? (string) $c['label'] : $key;
 			$out[] = array(
 				'key'   => $key,
-				'label' => sanitize_text_field( (string) ( $c['label'] ?? $key ) ),
+				'label' => sanitize_text_field( $label ),
 				'type'  => $type,
 			);
 		}

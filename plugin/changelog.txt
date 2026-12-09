@@ -1,3 +1,9 @@
+= 1.0.12 =
+* Preserve literal custom-field values, including URL templates with external placeholders.
+* Add custom product meta keys before they exist on a product, with editable columns and filters.
+* Reject invalid, reserved and duplicate keys without discarding saved columns.
+* Refresh custom columns without losing pending spreadsheet edits.
+
 = 1.0.11 =
 * Fix spreadsheet copying after selecting text outside the grid or closing an editor; preserve full cell values when the grid regains focus.
 

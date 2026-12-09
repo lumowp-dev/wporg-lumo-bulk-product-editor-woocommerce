@@ -8,3 +8,31 @@ msgstr ""
 
 msgid "Persian (123)"
 msgstr "Persian (۱۲۳)"
+
+msgid ""
+"Enter a custom field key using 1 to 120 letters, numbers, underscores, "
+"hyphens, periods or colons, without brackets."
+msgstr ""
+"نام فیلد باید بین ۱ تا ۱۲۰ حرف انگلیسی، عدد، زیرخط، خط تیره، نقطه یا دونقطه "
+"باشد. براکت را حذف کنید."
+
+msgid "This field key is reserved and cannot be added as a custom column."
+msgstr ""
+"این نام برای فیلدهای داخلی رزرو شده و نمی‌توان آن را به ستون‌های سفارشی "
+"اضافه کرد."
+
+msgid "This custom field has already been added."
+msgstr "این فیلد سفارشی قبلاً اضافه شده است."
+
+msgid "New custom field key"
+msgstr "نام فیلد سفارشی جدید"
+
+msgid "Add field"
+msgstr "افزودن فیلد"
+
+msgid ""
+"Enter the exact meta key without brackets. This stores product data without "
+"adding a visible product attribute."
+msgstr ""
+"نام دقیق فیلد را بدون براکت وارد کنید. دادهٔ محصول در این فیلد ذخیره می‌شود "
+"و به فهرست ویژگی‌های نمایشی محصول اضافه نمی‌شود."

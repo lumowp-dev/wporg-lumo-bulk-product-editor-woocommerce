@@ -13,6 +13,7 @@ use LumoBulkEditorLite\Core\Capabilities;
 use LumoBulkEditorLite\Core\Features;
 use LumoBulkEditorLite\Core\Messages;
 use LumoBulkEditorLite\Core\Settings;
+use LumoBulkEditorLite\Engine\EngineException;
 use LumoBulkEditorLite\Query\FilterValidator;
 use LumoBulkEditorLite\Query\Presets;
 
@@ -163,6 +164,10 @@ final class SchemaController extends Controller {
 	 * @param \WP_REST_Request $request Request.
 	 */
 	public function save_meta_columns( \WP_REST_Request $request ): \WP_REST_Response {
-		return rest_ensure_response( MetaDiscovery::save( $this->arr( $request, 'columns' ) ) );
+		$columns = $request->get_param( 'columns' );
+		if ( ! is_array( $columns ) ) {
+			throw new EngineException( 'invalid_meta_key' );
+		}
+		return rest_ensure_response( MetaDiscovery::save( $columns ) );
 	}
 }

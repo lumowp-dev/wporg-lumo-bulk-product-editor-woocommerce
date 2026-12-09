@@ -199,6 +199,10 @@ final class Applier {
 				if ( ! in_array( $code, TextOps::CODES, true ) ) {
 					throw new EngineException( 'unknown_op:' . $code ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Error code, not output; Messages maps it to translated text.
 				}
+				// Custom meta can contain placeholders owned by another plugin or feed.
+				if ( 'set' === $code && 0 === strpos( $field, 'meta:' ) ) {
+					return array( $field => (string) ( $op['value'] ?? '' ) );
+				}
 				return array( $field => TextOps::apply( $op, (string) $current, (array) ( $snap['_vars'] ?? array() ), (int) ( $snap['_seq'] ?? 1 ) ) );
 
 			case 'enum':
