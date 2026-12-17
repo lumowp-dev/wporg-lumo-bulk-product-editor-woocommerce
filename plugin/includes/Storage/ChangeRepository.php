@@ -51,7 +51,7 @@ final class ChangeRepository {
 	/**
 	 * Insert many change rows.
 	 *
-	 * @param array<int, array<string, mixed>> $rows Rows with job_id, product_id, parent_id, field_key, old_value, new_value, source.
+	 * @param array<int, array<string, mixed>> $rows History rows with optional removed attribute settings.
 	 */
 	public static function insert_many( array $rows ): void {
 		global $wpdb;
@@ -72,6 +72,11 @@ final class ChangeRepository {
 		foreach ( array_chunk( $rows, 200 ) as $chunk ) {
 			$values = array();
 			foreach ( $chunk as $r ) {
+				$new_value = $r['new_value'] ?? null;
+				if ( array() === $new_value && isset( $r['old_attribute_settings'] ) ) {
+					// Keep the old value as a term list so older versions cannot treat settings as terms.
+					$new_value = array( '_lumobulk_removed_attribute' => $r['old_attribute_settings'] );
+				}
 				$values[] = $wpdb->prepare(
 					'(%d,%d,%d,%s,%s,%s,%s,%d,%s)',
 					(int) ( $r['job_id'] ?? 0 ),
@@ -79,7 +84,7 @@ final class ChangeRepository {
 					(int) ( $r['parent_id'] ?? 0 ),
 					(string) $r['field_key'],
 					self::serialize_value( $r['old_value'] ?? null ),
-					self::serialize_value( $r['new_value'] ?? null ),
+					self::serialize_value( $new_value ),
 					(string) ( $r['source'] ?? 'job' ),
 					(int) ( $r['user_id'] ?? $user ),
 					$now
@@ -248,6 +253,13 @@ final class ChangeRepository {
 		$row['user_id']    = (int) $row['user_id'];
 		$row['old_value']  = self::unserialize_value( $row['old_value'] );
 		$row['new_value']  = self::unserialize_value( $row['new_value'] );
+		if ( 0 === strpos( $row['field_key'], 'attr_' ) && is_array( $row['new_value'] ) ) {
+			$settings = $row['new_value']['_lumobulk_removed_attribute'] ?? null;
+			if ( is_array( $settings ) && isset( $settings['position'], $settings['visible'], $settings['variation'] ) ) {
+				$row['old_attribute_settings'] = $settings;
+				$row['new_value']              = array();
+			}
+		}
 		return $row;
 	}
 }

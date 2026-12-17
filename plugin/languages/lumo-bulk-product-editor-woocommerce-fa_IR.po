@@ -36,3 +36,15 @@ msgid ""
 msgstr ""
 "نام دقیق فیلد را بدون براکت وارد کنید. دادهٔ محصول در این فیلد ذخیره می‌شود "
 "و به فهرست ویژگی‌های نمایشی محصول اضافه نمی‌شود."
+
+#: includes/Compat/Seo.php:70
+msgid "Clear this field to use the default AIOSEO title."
+msgstr "برای استفاده از عنوان پیش‌فرض AIOSEO، این فیلد را خالی بگذارید."
+
+#: includes/Core/Messages.php:39
+msgid "The SEO title could not be saved in All in One SEO."
+msgstr "عنوان سئو در All in One SEO ذخیره نشد."
+
+#: includes/Admin/Views/tabs/integrations-tab.php:30
+msgid "Edit SEO titles, descriptions and focus keywords from Yoast, Rank Math or Lumo Rank Rocket. Edit SEO titles with All in One SEO 4.7.7 or later."
+msgstr "عنوان، توضیحات و کلیدواژهٔ کانونی سئو را برای Yoast، Rank Math یا Lumo Rank Rocket ویرایش کنید. ویرایش عنوان سئو برای All in One SEO نسخهٔ ۴٫۷٫۷ به بعد هم در دسترس است."

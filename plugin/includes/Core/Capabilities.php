@@ -7,6 +7,8 @@
 
 namespace LumoBulkEditorLite\Core;
 
+use LumoBulkEditorLite\Compat\Aioseo;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -142,6 +144,10 @@ final class Capabilities {
 	 * @param string $field_key Column key.
 	 */
 	public static function can_write_field( string $field_key ): bool {
+		if ( Aioseo::TITLE_COLUMN === $field_key && ! Aioseo::can_edit() ) {
+			return false;
+		}
+
 		$limits = self::column_limits();
 		if ( in_array( $field_key, $limits['hidden'], true ) || in_array( $field_key, $limits['readonly'], true ) ) {
 			return false;

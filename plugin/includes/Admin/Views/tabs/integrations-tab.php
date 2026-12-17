@@ -27,7 +27,7 @@ $lumobulk_detected = Loader::detected();
 			);
 		}
 		Fields::stat_cards( $lumobulk_cards );
-		Fields::switch_field( 'integrations[seo]', __( 'SEO columns', 'lumo-bulk-product-editor-woocommerce' ), __( 'Edit SEO titles, descriptions and focus keywords from Yoast, Rank Math or Lumo Rank Rocket.', 'lumo-bulk-product-editor-woocommerce' ), (bool) $lumobulk_s['seo'] );
+		Fields::switch_field( 'integrations[seo]', __( 'SEO columns', 'lumo-bulk-product-editor-woocommerce' ), __( 'Edit SEO titles, descriptions and focus keywords from Yoast, Rank Math or Lumo Rank Rocket. Edit SEO titles with All in One SEO 4.7.7 or later.', 'lumo-bulk-product-editor-woocommerce' ), (bool) $lumobulk_s['seo'] );
 		Fields::switch_field( 'integrations[activity_log]', __( 'Record jobs in Lumo Activity Log', 'lumo-bulk-product-editor-woocommerce' ), __( 'Each finished job adds one entry with its summary.', 'lumo-bulk-product-editor-woocommerce' ), (bool) $lumobulk_s['activity_log'] );
 		Fields::switch_field( 'integrations[cache_purge]', __( 'Clear page cache after jobs', 'lumo-bulk-product-editor-woocommerce' ), __( 'So shoppers see new prices right away. Works with LiteSpeed Cache, WP Rocket, W3 Total Cache and WP Super Cache.', 'lumo-bulk-product-editor-woocommerce' ), (bool) $lumobulk_s['cache_purge'] );
 		?>

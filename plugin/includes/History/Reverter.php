@@ -167,6 +167,7 @@ final class Reverter {
 		$keys      = array_values( array_unique( array_column( $changes, 'field_key' ) ) );
 		$current   = Access::read( $product, $keys );
 		$restore   = array();
+		$attribute_settings = array();
 		$ids       = array();
 		$conflicts = 0;
 		foreach ( $changes as $c ) {
@@ -174,9 +175,17 @@ final class Reverter {
 			if ( ! array_key_exists( $key, $current ) ) {
 				continue;
 			}
-			if ( ! empty( $opts['force'] ) || Applier::same( $current[ $key ], $c['new_value'] ) ) {
+			$removed_attribute = $c['old_attribute_settings'] ?? null;
+			$matches           = Applier::same( $current[ $key ], $c['new_value'] );
+			if ( $removed_attribute && null !== Access::attribute_settings( $product, $key ) ) {
+				$matches = false;
+			}
+			if ( ! empty( $opts['force'] ) || $matches ) {
 				$restore[ $key ] = $c['old_value'];
 				$ids[]           = (int) $c['id'];
+				if ( $removed_attribute ) {
+					$attribute_settings[ $key ] = $removed_attribute;
+				}
 			} else {
 				++$conflicts;
 			}
@@ -188,7 +197,7 @@ final class Reverter {
 				'parent'  => $parent,
 			);
 		}
-		$proc->write( $product, $restore, 'revert' );
+		$proc->write( $product, $restore, 'revert', false, $attribute_settings );
 		ChangeRepository::mark_reverted( $ids );
 
 		// Hook: lumobulk/history/reverted. Fires after a product's changes are undone.

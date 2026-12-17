@@ -36,6 +36,7 @@ final class Messages {
 			'partial_conflict'       => __( 'Some fields were changed again and were left as is', 'lumo-bulk-product-editor-woocommerce' ),
 			'cannot_undo_delete'     => __( 'Permanently deleted products cannot be restored', 'lumo-bulk-product-editor-woocommerce' ),
 			'invalid_value'          => __( 'The value is not valid for this field', 'lumo-bulk-product-editor-woocommerce' ),
+			'aioseo_title_save_failed' => __( 'The SEO title could not be saved in All in One SEO.', 'lumo-bulk-product-editor-woocommerce' ),
 			'invalid_meta_key'       => __( 'Enter a custom field key using 1 to 120 letters, numbers, underscores, hyphens, periods or colons, without brackets.', 'lumo-bulk-product-editor-woocommerce' ),
 			'reserved_meta_key'      => __( 'This field key is reserved and cannot be added as a custom column.', 'lumo-bulk-product-editor-woocommerce' ),
 			'duplicate_meta_key'     => __( 'This custom field has already been added.', 'lumo-bulk-product-editor-woocommerce' ),

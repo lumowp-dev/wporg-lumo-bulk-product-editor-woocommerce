@@ -9,6 +9,7 @@ namespace LumoBulkEditorLite\Rest;
 
 use LumoBulkEditorLite\Columns\Access;
 use LumoBulkEditorLite\Columns\Registry;
+use LumoBulkEditorLite\Compat\Aioseo;
 use LumoBulkEditorLite\Core\Capabilities;
 use LumoBulkEditorLite\Jobs\InlineSaver;
 use LumoBulkEditorLite\Query\Builder;
@@ -86,6 +87,7 @@ final class ProductsController extends Controller {
 			return array();
 		}
 		_prime_post_caches( $ids, false, true );
+		Aioseo::prime_titles( $ids, $keys );
 		$out = array();
 		foreach ( $ids as $id ) {
 			$p = wc_get_product( $id );
@@ -104,6 +106,7 @@ final class ProductsController extends Controller {
 				'values'     => Access::read( $p, $keys ),
 			);
 		}
+		Aioseo::clear_titles();
 		return $out;
 	}
 

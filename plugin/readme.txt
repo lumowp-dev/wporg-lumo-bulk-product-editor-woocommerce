@@ -5,7 +5,7 @@ Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.12
+Stable tag: 1.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -189,6 +189,10 @@ The build uses @wordpress/scripts 37.0.0 from https://github.com/WordPress/guten
 The additional features described in the Pro section are implemented in a separate plugin distributed outside WordPress.org. Their implementations are not included or locked in this package.
 
 == Changelog ==
+
+= 1.0.13 =
+* Fix erasing or cutting selected WooCommerce product attribute cells in bulk.
+* Support reading and editing AIOSEO product titles through a dedicated column.
 
 = 1.0.12 =
 * Preserve literal custom-field values, including URL templates with external placeholders.

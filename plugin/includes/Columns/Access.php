@@ -206,14 +206,39 @@ final class Access {
 	}
 
 	/**
+	 * Read settings that would otherwise be lost when a parent attribute is removed.
+	 *
+	 * @param \WC_Product $p   Product.
+	 * @param string      $key Attribute column key.
+	 * @return array{position: int, visible: bool, variation: bool}|null
+	 */
+	public static function attribute_settings( \WC_Product $p, string $key ): ?array {
+		$col = Registry::get( $key );
+		if ( 'attribute' !== ( $col['source'] ?? '' ) || $p->is_type( 'variation' ) ) {
+			return null;
+		}
+		$attribute = $p->get_attributes( 'edit' )[ $col['taxonomy'] ] ?? null;
+		if ( ! $attribute instanceof \WC_Product_Attribute ) {
+			return null;
+		}
+		return array(
+			'position'  => (int) $attribute->get_position(),
+			'visible'   => (bool) $attribute->get_visible(),
+			'variation' => (bool) $attribute->get_variation(),
+		);
+	}
+
+	/**
 	 * Apply changes to a product object (not saved). Returns callbacks to run after save.
 	 *
-	 * @param \WC_Product          $p       Product.
-	 * @param array<string, mixed> $changes Key => value.
+	 * @param \WC_Product          $p                  Product.
+	 * @param array<string, mixed> $changes            Key => value.
+	 * @param int|null             $user_id            Initiating user for background writes.
+	 * @param array<string, array> $attribute_settings Historic parent attribute settings by column.
 	 * @return array<int, callable>
 	 * @throws \RuntimeException On invalid values.
 	 */
-	public static function apply( \WC_Product $p, array $changes ): array {
+	public static function apply( \WC_Product $p, array $changes, ?int $user_id = null, array $attribute_settings = array() ): array {
 		$after = array();
 		foreach ( $changes as $key => $value ) {
 			$col = Registry::get( (string) $key );
@@ -221,13 +246,13 @@ final class Access {
 				continue;
 			}
 			if ( isset( $col['set'] ) && is_callable( $col['set'] ) ) {
-				$cb = call_user_func( $col['set'], $p, $value, $col );
+				$cb = call_user_func( $col['set'], $p, $value, $col, $user_id );
 				if ( is_callable( $cb ) ) {
 					$after[] = $cb;
 				}
 				continue;
 			}
-			$cb = Writer::set( $p, $col, $value );
+			$cb = Writer::set( $p, $col, $value, $attribute_settings[ $key ] ?? array() );
 			if ( is_callable( $cb ) ) {
 				$after[] = $cb;
 			}

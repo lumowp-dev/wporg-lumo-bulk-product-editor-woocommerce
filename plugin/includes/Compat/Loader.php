@@ -54,6 +54,10 @@ final class Loader {
 				'active' => defined( 'LRR_VERSION' ),
 			),
 			array(
+				'label'  => 'All in One SEO',
+				'active' => Aioseo::active(),
+			),
+			array(
 				'label'  => 'Lumo Activity Log',
 				'active' => class_exists( '\LumoActivityLog\Services\EventService' ),
 			),

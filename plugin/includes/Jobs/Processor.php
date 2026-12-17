@@ -125,17 +125,24 @@ final class Processor {
 	/**
 	 * Write changes and record history.
 	 *
-	 * @param \WC_Product          $product Product.
-	 * @param array<string, mixed> $changes Changes.
-	 * @param string               $source  job|inline|revert|import|rates.
-	 * @param bool                 $fast    Allow the fast path.
+	 * @param \WC_Product          $product            Product.
+	 * @param array<string, mixed> $changes            Changes.
+	 * @param string               $source             job|inline|revert|import|rates.
+	 * @param bool                 $fast               Allow the fast path.
+	 * @param array<string, array> $attribute_settings Historic parent attribute settings to restore.
 	 * @return array<string, array{old: mixed, new: mixed}> Recorded diff.
 	 * @throws \RuntimeException On write errors.
 	 */
-	public function write( \WC_Product $product, array $changes, string $source = 'job', bool $fast = false ): array {
+	public function write( \WC_Product $product, array $changes, string $source = 'job', bool $fast = false, array $attribute_settings = array() ): array {
 		$job_id = (int) ( $this->job['id'] ?? 0 );
 		$keys   = array_keys( $changes );
 		$before = Access::read( $product, $keys );
+		$before_settings = array();
+		foreach ( $before as $key => $value ) {
+			if ( 0 === strpos( $key, 'attr_' ) && $value ) {
+				$before_settings[ $key ] = Access::attribute_settings( $product, $key );
+			}
+		}
 
 		// Hook: lumobulk/engine/value_before_write. Filter each value right before it is written.
 		foreach ( $changes as $key => $value ) {
@@ -148,7 +155,7 @@ final class Processor {
 				FastWriter::write( $product, $changes );
 				$product = wc_get_product( $product->get_id() );
 			} else {
-				$after_cbs = Access::apply( $product, $changes );
+				$after_cbs = Access::apply( $product, $changes, (int) ( $this->job['user_id'] ?? get_current_user_id() ), $attribute_settings );
 				$product->save();
 				foreach ( $after_cbs as $cb ) {
 					$cb( $product );
@@ -172,7 +179,7 @@ final class Processor {
 				'old' => $before[ $key ] ?? null,
 				'new' => $after[ $key ] ?? null,
 			);
-			$rows[]       = array(
+			$row          = array(
 				'job_id'     => $job_id,
 				'product_id' => $product ? $product->get_id() : 0,
 				'parent_id'  => $product ? $product->get_parent_id() : 0,
@@ -181,6 +188,10 @@ final class Processor {
 				'new_value'  => $after[ $key ] ?? null,
 				'source'     => $source,
 			);
+			if ( $product && array() === $row['new_value'] && ! empty( $before_settings[ $key ] ) && null === Access::attribute_settings( $product, $key ) ) {
+				$row['old_attribute_settings'] = $before_settings[ $key ];
+			}
+			$rows[] = $row;
 		}
 		ChangeRepository::insert_many( $rows );
 

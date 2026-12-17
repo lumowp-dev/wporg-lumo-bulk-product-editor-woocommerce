@@ -57,6 +57,21 @@ final class Seo {
 				);
 			}
 		}
+		if ( Aioseo::active() ) {
+			$cols[ Aioseo::TITLE_COLUMN ] = array(
+				'key'        => Aioseo::TITLE_COLUMN,
+				'label'      => __( 'SEO title', 'lumo-bulk-product-editor-woocommerce' ) . ' (AIOSEO)',
+				'group'      => 'seo',
+				'type'       => 'text',
+				'source'     => 'custom',
+				'applies_to' => $parents,
+				'width'      => 200,
+				'filterable' => false,
+				'help'       => __( 'Clear this field to use the default AIOSEO title.', 'lumo-bulk-product-editor-woocommerce' ),
+				'get'        => array( Aioseo::class, 'title' ),
+				'set'        => array( Aioseo::class, 'prepare_title' ),
+			);
+		}
 		return $cols;
 	}
 }

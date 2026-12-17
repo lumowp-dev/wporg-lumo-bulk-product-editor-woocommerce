@@ -7,6 +7,7 @@ import { num } from '../../utils/format';
 import { clipboardText, clipboardRows } from '../../utils/sheet-transfer';
 
 const INLINE_TYPES = [ 'text', 'price', 'number', 'int' ];
+const CLEARABLE_TYPES = [ ...INLINE_TYPES, 'html' ];
 const CHECK_W = 44;
 
 /**
@@ -145,8 +146,29 @@ export default function Grid( props ) {
 		setEditing( { r, c, popover: ! inline, initial: initial !== undefined ? initial : String( value( row, col.key ) ?? '' ) } );
 	};
 
+	const nativeTextTarget = ( target ) => !! target.closest?.( 'input,textarea,select,button,[contenteditable]:not([contenteditable="false"])' );
+	const clearSelection = () => {
+		const g = range();
+		const list = [];
+		for ( let r = g.r0; r <= Math.min( g.r1, rows.length - 1 ); r++ ) {
+			const row = rows[ r ];
+			for ( let c = g.c0; c <= Math.min( g.c1, columns.length - 1 ); c++ ) {
+				const col = columns[ c ];
+				if ( ! editable( col, row ) ) {
+					continue;
+				}
+				if ( col.type === 'terms' && col.source === 'attribute' ) {
+					if ( value( row, col.key )?.length ) list.push( { id: row.id, key: col.key, value: [] } );
+				} else if ( CLEARABLE_TYPES.includes( col.type ) ) {
+					list.push( { id: row.id, key: col.key, value: '' } );
+				}
+			}
+		}
+		if ( list.length ) onChange( list );
+	};
+
 	const onKeyDown = ( e ) => {
-		if ( editing ) {
+		if ( editing || nativeTextTarget( e.target ) ) {
 			return;
 		}
 		const ctrl = e.ctrlKey || e.metaKey;
@@ -166,17 +188,7 @@ export default function Grid( props ) {
 			startEdit( active.r, active.c );
 		} else if ( e.key === 'Delete' || e.key === 'Backspace' ) {
 			e.preventDefault();
-			const g = range();
-			const list = [];
-			for ( let r = g.r0; r <= g.r1; r++ ) {
-				for ( let c = g.c0; c <= g.c1; c++ ) {
-					const col = columns[ c ];
-					if ( [ 'text', 'price', 'number', 'int', 'html' ].includes( col.type ) && editable( col, rows[ r ] ) ) {
-						list.push( { id: rows[ r ].id, key: col.key, value: '' } );
-					}
-				}
-			}
-			onChange( list );
+			clearSelection();
 		} else if ( ctrl && e.key.toLowerCase() === 'd' ) {
 			e.preventDefault();
 			const g = range();
@@ -200,20 +212,32 @@ export default function Grid( props ) {
 		}
 	};
 
-	const nativeTextTarget = ( target ) => !! target.closest?.( 'input,textarea,select,button,[contenteditable]:not([contenteditable="false"])' );
-	const onCopy = ( e ) => {
+	const writeClipboard = ( e, cut = false ) => {
 		if ( editing || nativeTextTarget( e.target ) || ! e.clipboardData || ! rows.length || ! columns.length ) return;
 		const g = range();
 		const lines = [];
 		for ( let r = Math.max( 0, g.r0 ); r <= Math.min( g.r1, rows.length - 1 ); r++ ) {
+			const row = rows[ r ];
 			const cells = [];
-			for ( let c = Math.max( 0, g.c0 ); c <= Math.min( g.c1, columns.length - 1 ); c++ ) cells.push( copyText( columns[ c ], rows[ r ], value( rows[ r ], columns[ c ].key ), schema ) );
+			for ( let c = Math.max( 0, g.c0 ); c <= Math.min( g.c1, columns.length - 1 ); c++ ) {
+				const col = columns[ c ];
+				const current = value( row, col.key );
+				if ( cut && col.type === 'terms' && col.source === 'attribute' && editable( col, row ) && Array.isArray( current ) ) {
+					const terms = schema.taxonomies?.[ col.taxonomy ] || [];
+					// An unresolved ID cannot be pasted back as the original term.
+					if ( current.some( ( id ) => typeof id === 'number' && ! terms.some( ( term ) => term.id === id ) ) ) return;
+				}
+				cells.push( copyText( col, row, current, schema ) );
+			}
 			if ( cells.length ) lines.push( cells );
 		}
 		if ( ! lines.length ) return;
 		e.clipboardData.setData( 'text/plain', clipboardText( lines ) );
 		e.preventDefault();
+		if ( cut ) clearSelection();
 	};
+	const onCopy = ( e ) => writeClipboard( e );
+	const onCut = ( e ) => writeClipboard( e, true );
 
 	const onPaste = ( e ) => {
 		if ( editing || nativeTextTarget( e.target ) ) {
@@ -246,7 +270,7 @@ export default function Grid( props ) {
 		onChange( list );
 	};
 	const clipboardHandlers = useRef();
-	clipboardHandlers.current = { copy: onCopy, paste: onPaste };
+	clipboardHandlers.current = { copy: onCopy, cut: onCut, paste: onPaste };
 	useEffect( () => {
 		const forward = ( event ) => {
 			const grid = box.current;
@@ -255,15 +279,20 @@ export default function Grid( props ) {
 			if ( pageTarget && grid && document.activeElement === grid && ! event.defaultPrevented ) clipboardHandlers.current[ event.type ]( event );
 		};
 		document.addEventListener( 'copy', forward );
+		document.addEventListener( 'cut', forward );
 		document.addEventListener( 'paste', forward );
-		return () => { document.removeEventListener( 'copy', forward ); document.removeEventListener( 'paste', forward ); };
+		return () => {
+			document.removeEventListener( 'copy', forward );
+			document.removeEventListener( 'cut', forward );
+			document.removeEventListener( 'paste', forward );
+		};
 	}, [] );
 
 	const allChecked = rows.length > 0 && rows.every( ( r ) => selectedIds.includes( r.id ) );
 	const cellElement = ( r, c ) => box.current?.querySelector( `[aria-rowindex="${ r + 2 }"] [data-colindex="${ c }"]` );
 
 	return (
-		<div className="lbe-grid-box" ref={ box } onScroll={ onScroll } tabIndex={ 0 } role="grid" aria-rowcount={ rows.length + 1 } aria-colcount={ columns.length + 1 } onFocus={ ( e ) => { if ( e.target === e.currentTarget ) focusGrid(); } } onKeyDown={ onKeyDown } onCopy={ onCopy } onPaste={ onPaste } onMouseUp={ () => ( dragging.current = false ) }>
+		<div className="lbe-grid-box" ref={ box } onScroll={ onScroll } tabIndex={ 0 } role="grid" aria-rowcount={ rows.length + 1 } aria-colcount={ columns.length + 1 } onFocus={ ( e ) => { if ( e.target === e.currentTarget ) focusGrid(); } } onKeyDown={ onKeyDown } onCopy={ onCopy } onCut={ onCut } onPaste={ onPaste } onMouseUp={ () => ( dragging.current = false ) }>
 			<div className="lbe-grid" style={ { width: total, height: headH + rows.length * rowH } }>
 				<div className="lbe-grid-head" role="row" style={ { height: headH } }>
 					<div className="lbe-gh lbe-gcheck lbe-frozen" style={ { width: CHECK_W, insetInlineStart: 0 } }>

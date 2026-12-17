@@ -7,7 +7,10 @@ export function clipboardCell( value, separators = '\t' ) {
 
 /** Serialize a rectangular selection as tab-separated clipboard text. */
 export function clipboardText( rows ) {
-	return rows.map( ( row ) => row.map( ( cell ) => clipboardCell( cell ) ).join( '\t' ) ).join( '\n' );
+	return rows.map( ( row ) => {
+		const line = row.map( ( cell ) => clipboardCell( cell ) ).join( '\t' );
+		return line === '' && row.length === 1 ? '""' : line;
+	} ).join( '\n' );
 }
 
 /** Parse spreadsheet text, retaining quoted multiline cells and empty columns. */

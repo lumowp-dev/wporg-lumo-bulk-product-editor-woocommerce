@@ -17,13 +17,14 @@ final class Writer {
 	/**
 	 * Set one column.
 	 *
-	 * @param \WC_Product          $p     Product.
-	 * @param array<string, mixed> $col   Column.
-	 * @param mixed                $value Value.
+	 * @param \WC_Product          $p                  Product.
+	 * @param array<string, mixed> $col                Column.
+	 * @param mixed                $value              Value.
+	 * @param array<string, mixed> $attribute_settings Historic settings for a restored parent attribute.
 	 * @return callable|null Callback to run after save.
 	 * @throws \RuntimeException On invalid values.
 	 */
-	public static function set( \WC_Product $p, array $col, $value ): ?callable {
+	public static function set( \WC_Product $p, array $col, $value, array $attribute_settings = array() ): ?callable {
 		switch ( $col['source'] ) {
 			case 'meta':
 				$meta_key = (string) $col['meta_key'];
@@ -42,7 +43,7 @@ final class Writer {
 			case 'taxonomy':
 				return self::set_terms( $p, (string) $col['taxonomy'], (array) $value );
 			case 'attribute':
-				return self::set_attribute( $p, (string) $col['taxonomy'], (array) $value );
+				return self::set_attribute( $p, (string) $col['taxonomy'], (array) $value, $attribute_settings );
 			case 'image_alt':
 				return static function ( \WC_Product $saved ) use ( $value ) {
 					$img = $saved->get_image_id();
@@ -187,11 +188,12 @@ final class Writer {
 	/**
 	 * Attribute terms on a parent product, or the single term of a variation.
 	 *
-	 * @param \WC_Product       $p        Product.
-	 * @param string            $taxonomy Attribute taxonomy.
-	 * @param array<int, mixed> $value    Ids or names.
+	 * @param \WC_Product          $p                  Product.
+	 * @param string               $taxonomy           Attribute taxonomy.
+	 * @param array<int, mixed>    $value              Ids or names.
+	 * @param array<string, mixed> $attribute_settings Historic settings for a restored parent attribute.
 	 */
-	private static function set_attribute( \WC_Product $p, string $taxonomy, array $value ): ?callable {
+	private static function set_attribute( \WC_Product $p, string $taxonomy, array $value, array $attribute_settings ): ?callable {
 		$ids = self::resolve_terms( $taxonomy, $value );
 
 		if ( $p->is_type( 'variation' ) ) {
@@ -235,18 +237,22 @@ final class Writer {
 		}
 		if ( isset( $attrs[ $taxonomy ] ) && $attrs[ $taxonomy ] instanceof \WC_Product_Attribute ) {
 			// Preserve the stored object so WooCommerce can detect changed options.
-			$attrs[ $taxonomy ] = clone $attrs[ $taxonomy ];
-			$attrs[ $taxonomy ]->set_options( $ids );
+			$attr = clone $attrs[ $taxonomy ];
 		} else {
 			$attr = new \WC_Product_Attribute();
 			$attr->set_id( wc_attribute_taxonomy_id_by_name( $taxonomy ) );
 			$attr->set_name( $taxonomy );
-			$attr->set_options( $ids );
 			$attr->set_position( count( $attrs ) );
 			$attr->set_visible( true );
 			$attr->set_variation( false );
-			$attrs[ $taxonomy ] = $attr;
 		}
+		$attr->set_options( $ids );
+		if ( $attribute_settings ) {
+			$attr->set_position( $attribute_settings['position'] );
+			$attr->set_visible( $attribute_settings['visible'] );
+			$attr->set_variation( $attribute_settings['variation'] );
+		}
+		$attrs[ $taxonomy ] = $attr;
 		$p->set_attributes( $attrs );
 		return null;
 	}

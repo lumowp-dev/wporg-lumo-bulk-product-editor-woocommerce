@@ -1,3 +1,7 @@
+= 1.0.13 =
+* Fix erasing or cutting selected WooCommerce product attribute cells in bulk.
+* Support reading and editing AIOSEO product titles through a dedicated column.
+
 = 1.0.12 =
 * Preserve literal custom-field values, including URL templates with external placeholders.
 * Add custom product meta keys before they exist on a product, with editable columns and filters.
