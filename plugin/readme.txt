@@ -5,7 +5,7 @@ Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.13
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -14,6 +14,8 @@ WC tested up to: 10.9
 Bulk edit WooCommerce prices, stock and product details in a spreadsheet. Preview changes before saving, then undo a job, product or field.
 
 == Description ==
+
+This plugin works on its own. When a compatible professional companion is active, it supplies price calculations and rounding without starting a second interface.
 
 **Edit products together. See what will change. Keep a way back.**
 
@@ -85,7 +87,7 @@ The editor supports right-to-left layouts, Persian digit entry and Jalali dates.
 
 [Lumo Bulk Editor Pro](https://lumowp.com/product/lumo-bulk-editor/) is a separate plugin with currency- and gold-based pricing, scheduled jobs with automatic revert, supplier feeds, Excel files, formulas, saved recipes, multiple rules in one run and additional integration tools.
 
-Those Pro tools are not included in this free download. The free plugin already includes product and variation editing, bulk price and stock changes, preview, history and CSV tools. Both editions use the same settings and history. When switching editions, keep only one active.
+Those Pro tools are not included in this free download. The free plugin already includes product and variation editing, bulk price and stock changes, preview, history and CSV tools. Both editions use the same settings and history. Use the current free core with Pro 1.1.0 or later.
 
 = Guides and related reading =
 
@@ -159,7 +161,7 @@ It does not contact an external service on its own. If you provide an image URL,
 
 = What happens when I switch to Pro? =
 
-Settings and history are shared. Deactivate the free edition before activating Pro. If Pro is already active, the free edition stays idle to avoid running two copies. Keep a backup before changing plugins on a live store.
+Back up your store, update this plugin and keep it active with Pro 1.1.0 or later. Pro runs the editor and uses the free core for price calculations. Your previous settings and history remain available.
 
 == Screenshots ==
 
@@ -189,6 +191,10 @@ The build uses @wordpress/scripts 37.0.0 from https://github.com/WordPress/guten
 The additional features described in the Pro section are implemented in a separate plugin distributed outside WordPress.org. Their implementations are not included or locked in this package.
 
 == Changelog ==
+
+= 1.1.0 - 2026-12-26 =
+* Provide price calculations and rounding to the compatible professional edition without loading a second interface.
+* Keep shared history when another edition is installed.
 
 = 1.0.13 =
 * Fix erasing or cutting selected WooCommerce product attribute cells in bulk.

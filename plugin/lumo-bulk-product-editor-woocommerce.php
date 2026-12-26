@@ -3,7 +3,7 @@
  * Plugin Name: Lumo Bulk Product Editor for WooCommerce
  * Plugin URI: https://lumowp.com/product/lumo-bulk-editor/
  * Description: Edit WooCommerce product prices, stock and details in bulk with a spreadsheet, a clear preview, background jobs and one-click undo.
- * Version: 1.0.13
+ * Version: 1.1.0
  * Author: Lumo WP Group
  * Author URI: https://lumowp.com
  * Text Domain: lumo-bulk-product-editor-woocommerce
@@ -46,27 +46,12 @@ function lumobulk_lite_full_edition_active() {
 	return false;
 }
 
-/**
- * Explain why this copy is idle.
- *
- * @return void
- */
-function lumobulk_lite_idle_notice() {
-	if ( ! current_user_can( 'activate_plugins' ) ) {
-		return;
-	}
-
-	echo '<div class="notice notice-warning"><p>'
-		. esc_html__( 'Lumo Bulk Product Editor for WooCommerce is idle because Lumo Bulk Editor Pro is active. Your settings and history are shared, so you can deactivate this copy.', 'lumo-bulk-product-editor-woocommerce' )
-		. '</p></div>';
-}
-
 if ( lumobulk_lite_full_edition_active() ) {
-	add_action( 'admin_notices', 'lumobulk_lite_idle_notice' );
+	require_once __DIR__ . '/includes/lumobulk-core-v1.php';
 	return;
 }
 
-define( 'LUMOBULK_LITE_VERSION', '1.0.13' );
+define( 'LUMOBULK_LITE_VERSION', '1.1.0' );
 define( 'LUMOBULK_LITE_DB_VERSION', '1.0.0' );
 define( 'LUMOBULK_LITE_FILE', __FILE__ );
 define( 'LUMOBULK_LITE_PATH', plugin_dir_path( __FILE__ ) );

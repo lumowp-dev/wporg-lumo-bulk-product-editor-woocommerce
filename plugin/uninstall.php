@@ -8,7 +8,7 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 // The full edition reads the same tables and settings.
-if ( file_exists( WP_PLUGIN_DIR . '/lumo-bulk-editor/lumo-bulk-editor.php' ) ) {
+if ( is_multisite() || file_exists( WP_PLUGIN_DIR . '/lumo-bulk-editor/lumo-bulk-editor.php' ) ) {
 	return;
 }
 

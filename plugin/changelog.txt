@@ -1,3 +1,7 @@
+= 1.1.0 - 2026-12-26 =
+* Provide price calculations and rounding to the compatible professional edition without loading a second interface.
+* Keep shared history when another edition is installed.
+
 = 1.0.13 =
 * Fix erasing or cutting selected WooCommerce product attribute cells in bulk.
 * Support reading and editing AIOSEO product titles through a dedicated column.

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "plugin": "lumo-bulk-product-editor-woocommerce",
-  "version": "1.0.13",
-  "distribution_url": "https://downloads.wordpress.org/plugin/lumo-bulk-product-editor-woocommerce.1.0.13.zip",
-  "distribution_sha256": "4225510784527c1ac20fd8fe1d4647054738ee71aebd49e4cc24968d8c2f09cc",
+  "version": "1.1.0",
+  "distribution_url": "https://downloads.wordpress.org/plugin/lumo-bulk-product-editor-woocommerce.1.1.0.zip",
+  "distribution_sha256": "455327c622aefe244653e4f6f216e3533c49205b8766cb352e90fe50bc2176d5",
   "source_directory": "plugin",
   "runtime_files": {
     "assets/css/admin/admin-base.css": "46e2aad6126f67f03e1c9099764eb1f1eb4ddb1cda713cbbf68bde1e3715ced9",
@@ -34,7 +34,7 @@
     "build/index.css": "39ede793dcc52d53a7cf08424e62b6108dd38de6cf697261fcb2f2719274e54a",
     "build/index.js": "803b6d9db4d5e32d58e895104facae15d910604bcbb28ecddedb900a80587d92",
     "build/index.php": "8bc1530674ae3f74c2c450b8ef2d4c9c1081e718ab7f804096b4c1917e59d7b9",
-    "changelog.txt": "76848cfa89b40a586623360482a3c61d4f28473699804acbd74fbc4834fcc1a2",
+    "changelog.txt": "432da06948582266da556234866bde5ec3637bef65b063c5d9f4a5193268f34f",
     "includes/Admin/AdminManager.php": "6b9853d3a078dbf711d7ce1c6ec9954d151bab5b633de9af3400c1291c2c7d7c",
     "includes/Admin/Views/Fields.php": "6d510a2b04cddf15b901986e4003647925b132c9fe5826198d4279278f8463bb",
     "includes/Admin/Views/Page.php": "c66fbd0c0c78470f08857c94a7f57a1969bef51dafe3bfc06a942119fa538b10",
@@ -127,6 +127,7 @@
     "includes/Storage/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
     "includes/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
     "includes/languages/source-language-data.php": "44c3113aeed6d74dd6ce636f5a7119b6963aefb6d41e5f6c5c1b4aaaefb15344",
+    "includes/lumobulk-core-v1.php": "c8b0428b1c600627941486ce4f04d787d56ce40ea2a47284dacb627e3e6988f5",
     "includes/source-language-data.php": "42936327d783d9a44a396dccba13275e4e97ddd5d46f00e45f08ade4372b0248",
     "index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
     "languages/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
@@ -134,10 +135,10 @@
     "languages/lumo-bulk-product-editor-woocommerce-fa_IR.mo": "883fe49078d388e11f44952f32c0eea03e8a03c82b180b8abfcb5e83a9491f7b",
     "languages/lumo-bulk-product-editor-woocommerce-fa_IR.po": "463f789b8246e55eb6929106951f4de5fca2e3afebe4c6ad47dd70b7b1dd55f3",
     "languages/source-script-data.json": "46894c46804364bee9ad2c5844b139b44261183560ed1230a30bde2d9473236e",
-    "lumo-bulk-product-editor-woocommerce.php": "3c0388a09cbbc8846d4b345dab1c282e8bdfb054ff9bbd1cedad76780d442b96",
+    "lumo-bulk-product-editor-woocommerce.php": "fd96d032bfc68849a4f471a33bdbe42fc5581016e0195609c6590ef0b951ba0e",
     "package-lock.json": "1d01b8527968d1ab518f0274d12118e0137732a439aa80bccd154ac9c5bcb045",
     "package.json": "9390b1025b024afc1e480cdd5219a254ae469e21566ecbf876654b167017eeb3",
-    "readme.txt": "24b27a5e18ccc837929a75ae407b55ed14645ecb1aa1a6164627879019860e38",
+    "readme.txt": "a0b62ab6a4d1641f3e7fd0251b0c54c2675aa11d766973e98c8f1363e5cd9b7c",
     "src/api.js": "ba147af49d9703249befa8f466699cff5d6639cfc576ef132e5e107516e99064",
     "src/components/inputs.js": "37de7cffce063ca18c11d15bc03ae71c358be4e2f9fc0bb6bd07a83cc9d8f20c",
     "src/components/ui.js": "8ef9cedfdd540be4a106bf348fc51729d727aff6d404502d13282d55e48b12c4",
@@ -167,10 +168,10 @@
     "src/utils/format.js": "d7c3507fd34b5d72cfd56407b04521c730262c2ea8451f9713822ca3e574ac33",
     "src/utils/jalali.js": "73f2b6900ef1ec8e0342cdabbd1d2dda9eab41ef1976efd476379de3b1d98c50",
     "src/utils/sheet-transfer.js": "1feca3628a7a9b5fba68e9c07c1755bee6cc1b12441137d5b0440cbd09035fff",
-    "uninstall.php": "588b01223827ecae1857634583ff59adf9c8e6edfc4f28551ee82e7081066bec",
+    "uninstall.php": "97aca74130d797d9a7307afc5602c472ed2de49641b4a1b4834804410ad7f92a",
     "webpack.config.js": "58fbe52d6ca6cb5cdb5d39a04d10ac1e859ee7e5d23ba4c267cbfa095a6f347a"
   },
   "runtime_modified": false,
   "license": "GPL-2.0-or-later",
-  "svn_revision": 3874395
+  "svn_revision": 3894153
 }
