@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class CoreV1 {
 	public const API = 1;
-	public const VERSION = '1.1.0';
+	public const VERSION = '1.1.1';
 	public static function healthy() {
 		return is_readable( __DIR__ . '/Engine/Money.php' )
 			&& is_readable( __DIR__ . '/Engine/Digits.php' )

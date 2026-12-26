@@ -5,7 +5,7 @@ Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -107,6 +107,10 @@ Further reading from the LumoWP team:
 
 == Frequently Asked Questions ==
 
+= Why does Lumo Bulk Editor ask me to set up the free core? =
+
+The free core is this plugin, Lumo Bulk Product Editor for WooCommerce. It calculates and rounds prices. Your products, saved settings and edit history stay in the same place. In Plugins, follow the setup notice to install, activate or update it. Keep both plugins active. You only need one settings screen.
+
 = Which features are free? =
 
 The spreadsheet, product and variation editing, bulk price and stock changes, product filters, preview, history with undo, CSV import and CSV export are included. They do not require a license key. The separate Pro edition adds the automation and advanced tools listed in the description.
@@ -191,6 +195,9 @@ The build uses @wordpress/scripts 37.0.0 from https://github.com/WordPress/guten
 The additional features described in the Pro section are implemented in a separate plugin distributed outside WordPress.org. Their implementations are not included or locked in this package.
 
 == Changelog ==
+
+= 1.1.1 - 2026-12-27 =
+* Explain what the free core does with Lumo Bulk Editor and how to finish setup on the Plugins screen.
 
 = 1.1.0 - 2026-12-26 =
 * Provide price calculations and rounding to the compatible professional edition without loading a second interface.

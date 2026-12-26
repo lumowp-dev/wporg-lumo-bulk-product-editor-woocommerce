@@ -1,3 +1,6 @@
+= 1.1.1 - 2026-12-27 =
+* Explain what the free core does with Lumo Bulk Editor and how to finish setup on the Plugins screen.
+
 = 1.1.0 - 2026-12-26 =
 * Provide price calculations and rounding to the compatible professional edition without loading a second interface.
 * Keep shared history when another edition is installed.
